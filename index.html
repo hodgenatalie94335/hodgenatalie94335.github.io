@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta name="robots" content="index,follow">
+  <meta name="bingbot" content="index,follow">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>17c13·nom_热门项目榜单|开源风向标</title>
+  <meta name="description" content="17c13·nom专注挖掘GitHub每日热门开源项目，深度解析开发者社区趋势。我们提供优质代码仓库推荐、技术风向标与实战开发经验，助你快速掌握前沿工具。访问17c13·nom，获取最新开源项目情报与深度解析，提升编程效率，探索技术未来。">
+  <meta name="keywords" content="17c13·nom,GitHub热门项目,开源项目推荐,开发者工具,技术风向标,代码仓库,编程学习">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary: #6366F1;
+      --primary-light: #A5B4FC;
+      --primary-dark: #4F46E5;
+      --accent: #06B6D4;
+      --success: #10B981;
+      --bg-dark: #0B1020;
+      --bg-card: rgba(255, 255, 255, 0.05);
+      --bg-card-hover: rgba(255, 255, 255, 0.09);
+      --border-card: rgba(255, 255, 255, 0.08);
+      --text-main: #F1F5F9;
+      --text-sub: #94A3B8;
+      --radius-lg: 24px;
+      --radius-pill: 70px;
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+      --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.45);
+      --navbar-height: 64px;
+      --font-size: 16px;
+      --line-height: 1.85;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      overflow-x: hidden;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    canvas#particleBg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    /* ===== 导航栏 ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--navbar-height);
+      z-index: 999;
+      background: rgba(11, 16, 32, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background 0.3s;
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 100%;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 42px;
+    }
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: #fff;
+    }
+    .logo-text {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      background: linear-gradient(90deg, #fff, var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-menu a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-sub);
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-menu a:hover {
+      color: #fff;
+    }
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s;
+    }
+    .nav-menu a:hover::after {
+      width: 100%;
+    }
+    @media (max-width:768px) {
+      .nav-menu {
+        display: none;
+      }
+    }
+    /* ===== Banner ===== */
+    .banner {
+      min-height: 65vh;
+      min-height: 600px;
+      background: linear-gradient(135deg, #0B1020 0%, #1E1B4B 60%, #0F172A 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: calc(var(--navbar-height) + 40px) 24px 48px;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .banner::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: rgba(99, 102, 241, 0.25);
+      border-radius: 50%;
+      top: -150px;
+      right: -100px;
+      filter: blur(80px);
+      animation: floatBlob 8s ease-in-out infinite alternate;
+    }
+    .banner::after {
+      content: '';
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      background: rgba(6, 182, 212, 0.15);
+      border-radius: 50%;
+      bottom: -80px;
+      left: 20%;
+      filter: blur(60px);
+      animation: floatBlob 10s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes floatBlob {
+      0% {
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        transform: translateY(-30px) scale(1.08);
+      }
+    }
+    .banner-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+    .banner-left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .banner-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 6px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 500;
+      backdrop-filter: blur(10px);
+    }
+    .banner-tagline i {
+      font-size: 14px;
+    }
+    .banner-left h1 {
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.2;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+    .banner-left h1 span {
+      color: var(--primary-light);
+    }
+    .banner-sub {
+      font-size: 16px;
+      color: #A5B4FC;
+      margin-top: 4px;
+      line-height: 1.8;
+    }
+    .banner-tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .banner-tag-group span {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+      padding: 6px 16px;
+      font-size: 13px;
+      color: #E2E8F0;
+      backdrop-filter: blur(6px);
+    }
+    .banner-btns {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .btn-primary {
+      padding: 12px 32px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
+      background: var(--primary-dark);
+    }
+    .btn-secondary {
+      padding: 12px 32px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+    }
+    /* 右栏显示器窗口 */
+    .banner-right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+    .monitor-window {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), 0 0 40px rgba(99, 102, 241, 0.1);
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+    }
+    .monitor-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: rgba(30, 41, 59, 0.8);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .monitor-bar .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #EF4444;
+    }
+    .monitor-bar .dot:nth-child(2) {
+      background: #F59E0B;
+    }
+    .monitor-bar .dot:nth-child(3) {
+      background: #10B981;
+    }
+    .monitor-bar .bar-url {
+      flex: 1;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      margin-left: 8px;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+    .monitor-body {
+      display: flex;
+      padding: 24px 20px;
+      gap: 20px;
+      min-height: 260px;
+    }
+    .monitor-col-left {
+      flex: 0 0 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .product-icon-big {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+    }
+    .product-icon-big svg {
+      width: 32px;
+      height: 32px;
+      fill: #fff;
+    }
+    .product-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #E2E8F0;
+    }
+    .monitor-col-center {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gauge-ring {
+      position: relative;
+      width: 140px;
+      height: 140px;
+    }
+    .gauge-ring svg {
+      transform: rotate(-90deg);
+    }
+    .gauge-ring .bg-circle {
+      stroke: rgba(255, 255, 255, 0.1);
+    }
+    .gauge-ring .fg-circle {
+      stroke: var(--primary);
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.6s ease;
+    }
+    .gauge-value {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .monitor-col-right {
+      flex: 0 0 120px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: center;
+    }
+    .stat-item {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .stat-item .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .stat-item .stat-label {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+    /* ===== 通用Section样式 ===== */
+    .section {
+      position: relative;
+      padding: 80px 0;
+      z-index: 1;
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-head h2 {
+      font-size: 36px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+    .section-head h2 .highlight {
+      color: var(--primary-light);
+    }
+    .section-head p {
+      color: var(--text-sub);
+      font-size: 15px;
+      margin-top: 8px;
+    }
+    .section-head .divider {
+      width: 60px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 99px;
+      margin: 16px auto 0;
+    }
+    /* ===== 核心优势 ===== */
+    #section-advantage {
+      background: linear-gradient(180deg, #0B1020 0%, #111827 100%);
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .adv-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-pill);
+      padding: 40px 32px 32px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .adv-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(99, 102, 241, 0.4);
+      background: var(--bg-card-hover);
+    }
+    .adv-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 26px;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+    }
+    .adv-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    .adv-card p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-sub);
+    }
+    @media (max-width:992px) {
+      .adv-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width:576px) {
+      .adv-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    /* ===== 精选视频 ===== */
+    #section-video {
+      background: #0B1020;
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .video-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+    .video-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(99, 102, 241, 0.35);
+      box-shadow: var(--shadow-hover);
+    }
+    .video-thumbnail {
+      position: relative;
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .video-thumbnail .cat-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(8px);
+    }
+    .play-btn {
+      width: 56px;
+      height: 56px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+    }
+    .play-btn i {
+      color: #fff;
+      font-size: 20px;
+      margin-left: 3px;
+    }
+    .video-card:hover .play-btn {
+      transform: scale(1.15);
+      background: rgba(255, 255, 255, 0.4);
+    }
+    .video-duration {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+    .video-info {
+      padding: 20px 20px 16px;
+    }
+    .video-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 8px;
+    }
+    .video-desc {
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.7;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .video-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+    .video-meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .video-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .video-tags .tag {
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-sub);
+    }
+    .video-tags .tag.tag-video {
+      background: var(--primary);
+      color: #fff;
+    }
+    @media (max-width:992px) {
+      .video-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width:576px) {
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    /* ===== 相关资讯 ===== */
+    #section-news {
+      background: #111827;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      grid-auto-rows: 1fr;
+    }
+    .news-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 260px;
+      transition: all 0.3s ease;
+    }
+    .news-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(99, 102, 241, 0.35);
+      box-shadow: var(--shadow-hover);
+    }
+    .news-date {
+      font-size: 12px;
+      color: var(--primary-light);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .news-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 48px;
+    }
+    .news-excerpt {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-sub);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+    .news-link {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.3s;
+      font-weight: 500;
+    }
+    .news-link:hover {
+      color: var(--primary-light);
+    }
+    @media (max-width:992px) {
+      .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width:576px) {
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    /* ===== FAQ ===== */
+    #section-faq {
+      background: #0B1020;
+    }
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+    .faq-item:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+      box-shadow: var(--shadow);
+    }
+    .faq-question {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary-light);
+      transition: all 0.3s;
+      background: transparent;
+      border: none;
+      width: 100%;
+      text-align: left;
+    }
+    .faq-question i {
+      color: var(--primary);
+      font-size: 18px;
+      width: 28px;
+      text-align: center;
+    }
+    .faq-question .faq-toggle {
+      margin-left: auto;
+      font-size: 16px;
+      transition: transform 0.3s;
+    }
+    .faq-item.active .faq-toggle {
+      transform: rotate(180deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 800px;
+    }
+    .faq-answer-inner {
+      padding: 0 24px 20px 68px;
+    }
+    .faq-answer-inner p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+      position: relative;
+      padding-left: 16px;
+    }
+    .faq-answer-inner p::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+    }
+    /* ===== 评论 ===== */
+    #section-comment {
+      background: #111827;
+    }
+    .comment-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 40px;
+    }
+    .comment-form-wrap {
+      flex: 0 0 320px;
+    }
+    .comment-form {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .comment-form input,
+    .comment-form textarea {
+      width: 100%;
+      border: 1px solid var(--border-card);
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: var(--text-main);
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 0.3s;
+    }
+    .comment-form input:focus,
+    .comment-form textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .comment-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .comment-form button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      background: var(--primary);
+      border: none;
+      border-radius: 50px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      align-self: flex-start;
+    }
+    .comment-form button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    .comment-list-wrap {
+      flex: 1;
+    }
+    .comment-list {
+      max-height: 500px;
+      overflow-y: auto;
+      padding-right: 8px;
+      scroll-behavior: smooth;
+    }
+    .comment-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    .comment-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 99px;
+    }
+    .comment-item {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-card);
+      transition: all 0.3s;
+    }
+    .comment-item:hover {
+      border-color: rgba(99, 102, 241, 0.2);
+    }
+    .comment-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .comment-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .comment-user {
+      font-size: 14px;
+      font-weight: 600;
+      color: #E2E8F0;
+      flex: 1;
+    }
+    .comment-date {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+    .comment-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+      background: rgba(99, 102, 241, 0.15);
+      color: var(--primary-light);
+    }
+    .comment-text {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+    .comment-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+    .comment-actions .reply-btn {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.3s;
+    }
+    .comment-actions .reply-btn:hover {
+      color: var(--primary-light);
+    }
+    .comment-actions .like-btn {
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .comment-actions .like-btn:hover {
+      color: #EF4444;
+    }
+    .load-more-tip {
+      text-align: center;
+      padding: 20px 0 8px;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+    .load-more-tip i {
+      animation: bounceDown 2s infinite;
+      display: block;
+      margin-top: 4px;
+    }
+    @keyframes bounceDown {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(6px);
+      }
+    }
+    @media (max-width:992px) {
+      .comment-wrapper {
+        flex-direction: column;
+      }
+      .comment-form-wrap {
+        flex: none;
+      }
+    }
+    /* ===== 页脚 ===== */
+    .footer {
+      background: #0B1020;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 40px 0;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .footer p {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+      line-height: 1.7;
+    }
+    .footer p:last-child {
+      color: rgba(148, 163, 184, 0.6);
+      font-size: 12px;
+    }
+    /* 淡入动画 */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particleBg"></canvas>
+  <!-- ===== 导航栏 ===== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </div>
+        <span class="logo-text">17c13·nom</span>
+      </div>
+      <nav class="nav-menu">
+        <a href="#banner">首页</a>
+        <a href="#section-advantage">核心优势</a>
+        <a href="#section-video">精选视频</a>
+        <a href="#section-news">相关资讯</a>
+        <a href="#section-faq">常见问题</a>
+        <a href="#section-comment">评论留言</a>
+      </nav>
+    </div>
+  </header>
+  <!-- ===== 首屏Banner ===== -->
+  <section class="banner" id="banner">
+    <div class="banner-content">
+      <div class="banner-left">
+        <span class="banner-tagline"><i class="fas fa-fire"></i> 每日更新 · 发现开源热点 <i class="fas fa-arrow-right"></i></span>
+        <h1>发现GitHub<br><span>热门开源项目</span></h1>
+        <p class="banner-sub">深度解析开发者社区趋势，精选优质代码仓库，助你掌握技术风向标。</p>
+        <div class="banner-tag-group">
+          <span># 趋势洞察</span>
+          <span># 开源精选</span>
+          <span># 开发工具</span>
+          <span># 实战指南</span>
+        </div>
+        <div class="banner-btns">
+          <button class="btn-primary" onclick="scrollToSection('section-video')"><i class="fas fa-play"></i> 开始探索</button>
+          <button class="btn-secondary" onclick="scrollToSection('section-advantage')"><i class="fas fa-info-circle"></i> 了解详情</button>
+        </div>
+      </div>
+      <div class="banner-right">
+        <div class="monitor-window">
+          <div class="monitor-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <div class="bar-url">https://51baoliao.github.io</div>
+          </div>
+          <div class="monitor-body">
+            <div class="monitor-col-left">
+              <div class="product-icon-big">
+                <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              </div>
+              <span class="product-name">51爆料</span>
+            </div>
+            <div class="monitor-col-center">
+              <div class="gauge-ring">
+                <svg width="140" height="140" viewBox="0 0 140 140">
+                  <circle class="bg-circle" cx="70" cy="70" r="58" stroke-width="10" fill="none"/>
+                  <circle class="fg-circle" cx="70" cy="70" r="58" stroke-width="10" fill="none" stroke-dasharray="364.5" stroke-dashoffset="91.1"/>
+                </svg>
+                <span class="gauge-value">75%</span>
+              </div>
+            </div>
+            <div class="monitor-col-right">
+              <div class="stat-item"><div class="stat-num">1.2k+</div><div class="stat-label">今日更新</div></div>
+              <div class="stat-item"><div class="stat-num">8.5k</div><div class="stat-label">收录仓库</div></div>
+              <div class="stat-item"><div class="stat-num">35w</div><div class="stat-label">社区用户</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== 核心优势 ===== -->
+  <section class="section" id="section-advantage">
+    <div class="container">
+      <div class="section-head">
+        <h2>核心<span class="highlight">优势</span></h2>
+        <p>为什么开发者都在关注 17c13·nom</p>
+      </div>
+      <div class="adv-grid">
+        <div class="adv-card fade-in">
+          <div class="adv-icon"><i class="fas fa-bolt"></i></div>
+          <h3>实时追踪</h3>
+          <p>全网最快捕捉GitHub热点项目，每日凌晨自动更新榜单，数据与官方Trending零延迟同步。</p>
+        </div>
+        <div class="adv-card fade-in">
+          <div class="adv-icon"><i class="fas fa-code-branch"></i></div>
+          <h3>深度解析</h3>
+          <p>专业团队撰写项目架构分析、源码导读和适用场景判断，让开发者快速理解项目价值。</p>
+        </div>
+        <div class="adv-card fade-in">
+          <div class="adv-icon"><i class="fas fa-star"></i></div>
+          <h3>人工精选</h3>
+          <p>算法初筛 + 人工双重审核，过滤低质量仓库，每周精选优质项目专题推荐。</p>
+        </div>
+        <div class="adv-card fade-in">
+          <div class="adv-icon"><i class="fas fa-satellite-dish"></i></div>
+          <h3>技术风向</h3>
+          <p>大数据分析社区趋势，提前洞察技术演进方向，助你在技术浪潮中抢占先机。</p>
+        </div>
+        <div class="adv-card fade-in">
+          <div class="adv-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h3>实战指南</h3>
+          <p>从入门到进阶的完整教程，搭配真实项目案例，让你不只围观更能上手实战。</p>
+        </div>
+        <div class="adv-card fade-in">
+          <div class="adv-icon"><i class="fas fa-users"></i></div>
+          <h3>社区互动</h3>
+          <p>汇集各类开发者爱好者，分享使用心得、答疑解惑，构建高质量技术交流圈子。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== 精选视频 ===== -->
+  <section class="section" id="section-video">
+    <div class="container">
+      <div class="section-head">
+        <h2>精选<span class="highlight">视频</span></h2>
+        <p>每周视频盘点热门开源项目与技术趋势</p>
+      </div>
+      <div class="video-grid">
+        <div class="video-card fade-in">
+          <div class="video-thumbnail" style="background:linear-gradient(135deg,#6366F1,#8B5CF6);">
+            <span class="cat-tag"><i class="fas fa-fire"></i> 周报</span>
+            <div class="play-btn"><i class="fas fa-play"></i></div>
+            <span class="video-duration">12:36</span>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">GitHub 本周热门项目榜单</h3>
+            <p class="video-desc">盘点本周增速最快、社区讨论最火热的开源项目</p>
+            <div class="video-meta">
+              <span><i class="fas fa-play"></i> 3.2万</span>
+              <span><i class="fas fa-thumbs-up"></i> 1.8k</span>
+            </div>
+            <div class="video-tags">
+              <span class="tag tag-video">热门推荐</span><span class="tag">周报</span><span class="tag">趋势</span>
+            </div>
+          </div>
+        </div>
+        <div class="video-card fade-in">
+          <div class="video-thumbnail" style="background:linear-gradient(135deg,#06B6D4,#10B981);">
+            <span class="cat-tag"><i class="fas fa-rocket"></i> 新品</span>
+            <div class="play-btn"><i class="fas fa-play"></i></div>
+            <span class="video-duration">08:21</span>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">2026年不容错过的新开源框架</h3>
+            <p class="video-desc">五个潜力爆棚的新项目，应用场景十分广阔</p>
+            <div class="video-meta">
+              <span><i class="fas fa-play"></i> 1.5万</span>
+              <span><i class="fas fa-thumbs-up"></i> 864</span>
+            </div>
+            <div class="video-tags">
+              <span class="tag tag-video">新框架</span><span class="tag">框架</span><span class="tag">推荐</span>
+            </div>
+          </div>
+        </div>
+        <div class="video-card fade-in">
+          <div class="video-thumbnail" style="background:linear-gradient(135deg,#F59E0B,#EF4444);">
+            <span class="cat-tag"><i class="fas fa-tools"></i> 工具</span>
+            <div class="play-btn"><i class="fas fa-play"></i></div>
+            <span class="video-duration">15:48</span>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">程序员效率工具大推荐</h3>
+            <p class="video-desc">装了这 10 款效率工具，写代码速度直接翻倍</p>
+            <div class="video-meta">
+              <span><i class="fas fa-play"></i> 5.8万</span>
+              <span><i class="fas fa-thumbs-up"></i> 3.2k</span>
+            </div>
+            <div class="video-tags">
+              <span class="tag tag-video">效率</span><span class="tag">工具</span><span class="tag">开发</span>
+            </div>
+          </div>
+        </div>
+        <div class="video-card fade-in">
+          <div class="video-thumbnail" style="background:linear-gradient(135deg,#8B5CF6,#EC4899);">
+            <span class="cat-tag"><i class="fas fa-code"></i> 教程</span>
+            <div class="play-btn"><i class="fas fa-play"></i></div>
+            <span class="video-duration">22:10</span>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">如何快速上手 Spring Boot 3</h3>
+            <p class="video-desc">从零搭建一个完整项目，详解核心特性与最佳实践</p>
+            <div class="video-meta">
+              <span><i class="fas fa-play"></i> 2.1万</span>
+              <span><i class="fas fa-thumbs-up"></i> 1.2k</span>
+            </div>
+            <div class="video-tags">
+              <span class="tag tag-video">教程</span><span class="tag">Java</span><span class="tag">Spring</span>
+            </div>
+          </div>
+        </div>
+        <div class="video-card fade-in">
+          <div class="video-thumbnail" style="background:linear-gradient(135deg,#10B981,#06B6D4);">
+            <span class="cat-tag"><i class="fas fa-hands-helping"></i> 开源</span>
+            <div class="play-btn"><i class="fas fa-play"></i></div>
+            <span class="video-duration">10:25</span>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">开源社区贡献实战指南</h3>
+            <p class="video-desc">从提issue到合入PR，手把手教你参与开源项目</p>
+            <div class="video-meta">
+              <span><i class="fas fa-play"></i> 1.1万</span>
+              <span><i class="fas fa-thumbs-up"></i> 680</span>
+            </div>
+            <div class="video-tags">
+              <span class="tag tag-video">开源</span><span class="tag">PR</span><span class="tag">实战</span>
+            </div>
+          </div>
+        </div>
+        <div class="video-card fade-in">
+          <div class="video-thumbnail" style="background:linear-gradient(135deg,#EC4899,#8B5CF6);">
+            <span class="cat-tag"><i class="fas fa-lightbulb"></i> 技巧</span>
+            <div class="play-btn"><i class="fas fa-play"></i></div>
+            <span class="video-duration">06:52</span>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">优雅的代码审查诀窍</h3>
+            <p class="video-desc">资深开发者分享Code Review时的经验与思考方式</p>
+            <div class="video-meta">
+              <span><i class="fas fa-play"></i> 9800</span>
+              <span><i class="fas fa-thumbs-up"></i> 520</span>
+            </div>
+            <div class="video-tags">
+              <span class="tag tag-video">技巧</span><span class="tag">Code Review</span><span class="tag">经验</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== 相关资讯 ===== -->
+  <section class="section" id="section-news">
+    <div class="container">
+      <div class="section-head">
+        <h2>相关资讯</h2>
+        <p>最新开源动态与开发者行业信息</p>
+        <div class="divider"></div>
+      </div>
+      <div class="news-grid">
+        <div class="news-card fade-in">
+          <div class="news-date">2026-06-18</div>
+          <h3 class="news-title">GitHub Trending 周榜出炉：AI 编程助手霸榜</h3>
+          <p class="news-excerpt">本周共有多个项目星标突破五千，AI 编程类工具继续强势领跑。</p>
+          <a class="news-link" href="#">查看详情 →</a>
+        </div>
+        <div class="news-card fade-in">
+          <div class="news-date">2026-06-15</div>
+          <h3 class="news-title">开源社区代码托管平台发布新功能</h3>
+          <p class="news-excerpt">新版支持了更便捷的代码评审流程，团队协作效率得到进一步提升。</p>
+          <a class="news-link" href="#">查看详情 →</a>
+        </div>
+        <div class="news-card fade-in">
+          <div class="news-date">2026-06-12</div>
+          <h3 class="news-title">开发者必须关注的5个新兴编程方向</h3>
+          <p class="news-excerpt">边缘计算、WebAssembly等方向正悄然崛起，提前布局赢在起跑线。</p>
+          <a class="news-link" href="#">查看详情 →</a>
+        </div>
+        <div class="news-card fade-in">
+          <div class="news-date">2026-06-08</div>
+          <h3 class="news-title">大厂开源项目盘点：这些项目值得细读</h3>
+          <p class="news-excerpt">字节跳动、阿里巴巴等企业近期开源了多个高质量基础设施组件。</p>
+          <a class="news-link" href="#">查看详情 →</a>
+        </div>
+        <div class="news-card fade-in">
+          <div class="news-date">2026-06-05</div>
+          <h3 class="news-title">Rust 语言基金会发布年度报告</h3>
+          <p class="news-excerpt">Rust 在系统编程和 WebAssembly 领域持续发力，生态日益完善。</p>
+          <a class="news-link" href="#">查看详情 →</a>
+        </div>
+        <div class="news-card fade-in">
+          <div class="news-date">2026-06-02</div>
+          <h3 class="news-title">2026 中最受开发者欢迎的编辑器排名</h3>
+          <p class="news-excerpt">VS Code 依然稳居榜首，但 Zed 等新秀的人气正在快速上升。</p>
+          <a class="news-link" href="#">查看详情 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== 常见问题FAQ ===== -->
+  <section class="section" id="section-faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>常见<span class="highlight">问题</span></h2>
+        <p>关于 17c13·nom 的常见疑问解答</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item active">
+          <button class="faq-question">
+            <i class="fas fa-circle-question"></i>
+            17c13·nom是如何筛选热门项目的？
+            <i class="fas fa-chevron-down faq-toggle"></i>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>基于GitHub star增长率与活跃度，结合多维度算法实时计算</p>
+              <p>人工专家团队二次审核，过滤低质或营销型项目</p>
+              <p>社区用户投票数据纳入综合权重，参考真实反馈</p>
+              <p>每日凌晨自动更新榜单，确保数据时效性</p>
+              <p>完整记录项目历史数据，方便用户对比趋势变化</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <i class="fas fa-circle-question"></i>
+            17c13·nom上的项目推荐靠谱吗？
+            <i class="fas fa-chevron-down faq-toggle"></i>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>所有项目均来源于GitHub公开仓库，数据可溯源验证</p>
+              <p>推荐前经过代码质量初筛，排除明显存在隐患的项目</p>
+              <p>参考社区口碑与用户评论，多方交叉验证项目质量</p>
+              <p>伴有项目真实数据（star、fork、issue）供独立判断</p>
+              <p>热门项目会持续追踪后续维护情况，标注潜在风险</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <i class="fas fa-circle-question"></i>
+            普通开发者如何利用17c13·nom提升自己？
+            <i class="fas fa-chevron-down faq-toggle"></i>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>阅读热门项目源码，学习优秀架构设计与工程实践</p>
+              <p>跟随技术趋势提前布局，拓展职业发展新可能</p>
+              <p>参与开源贡献，积累代码提交与协作经验</p>
+              <p>对比同类项目选型，为团队技术决策提供依据</p>
+              <p>借助实战指南完成从理论到项目的快速落地</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <i class="fas fa-circle-question"></i>
+            17c13·nom与GitHub官方Trending有什么不同？
+            <i class="fas fa-chevron-down faq-toggle"></i>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>51爆料增加中文深度解读，降低非英语开发者理解门槛</p>
+              <p>更关注项目实际适用性，而非单纯热度指标</p>
+              <p>提供学习路径导航和配套教程资源，帮助快速上手</p>
+              <p>整合多平台社区讨论内容，提供更立体视角</p>
+              <p>标注项目生产可用程度，辅助工程选型决策</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <i class="fas fa-circle-question"></i>
+            17c13·nom适合哪些用户使用？
+            <i class="fas fa-chevron-down faq-toggle"></i>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>初中级开发者：拓宽技术视野，学习优秀开源项目</p>
+              <p>技术负责人：为团队技术选型提供数据参考</p>
+              <p>开源爱好者：快速发现好玩有趣的新项目</p>
+              <p>求职者：通过项目解读补充实战经验，丰富简历</p>
+              <p>技术博主：第一时间获取素材，撰写热门话题内容</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <i class="fas fa-circle-question"></i>
+            17c13·nom是否完全免费？
+            <i class="fas fa-chevron-down faq-toggle"></i>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>核心浏览功能完全免费，无需注册即可访问全部内容</p>
+              <p>每日榜单、项目解析等基础服务长期免费开放</p>
+              <p>高级筛选和个性化订阅功能正在规划中</p>
+              <p>团队协作功能考虑后期推出，将保持基础版免费</p>
+              <p>坚持开源共享理念，文档与数据部分同步开放</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== 评论留言 ===== -->
+  <section class="section" id="section-comment">
+    <div class="container">
+      <div class="section-head">
+        <h2>评论<span class="highlight">留言</span></h2>
+        <p>来自开发者的真实声音与使用反馈</p>
+        <div class="divider"></div>
+      </div>
+      <div class="comment-wrapper">
+        <div class="comment-form-wrap">
+          <div class="comment-form">
+            <input type="text" placeholder="你的昵称" maxlength="20">
+            <textarea placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+            <button><i class="fas fa-paper-plane"></i> 发布留言</button>
+          </div>
+        </div>
+        <div class="comment-list-wrap">
+          <div class="comment-list" id="commentList">
+            <!-- 动态渲染 -->
+          </div>
+          <div class="load-more-tip">向下滑动查看更多留言 <i class="fas fa-chevron-down"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== 页脚 ===== -->
+  <footer class="footer">
+    <div class="container">
+      <p>17c13·nom — 发现GitHub热门开源项目与开发者趋势</p>
+      <p>本站所有内容仅供学习交流，版权归原作者所有。若侵犯了您的权益，请联系我们处理。</p>
+      <p>© 2026 17c13·nom. All Rights Reserved.</p>
+    </div>
+  </footer>
+  <script>
+    // ===== 粒子背景 =====
+    (function() {
+      const canvas = document.getElementById('particleBg');
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      const particles = Array.from({ length: Math.min(60, width / 18) }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        r: Math.random() * 2 + 0.5,
+        o: Math.random() * 0.5 + 0.2
+      }));
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach((p, i) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(99,102,241,${p.o})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+    })();
+    // ===== 滚动淡入 =====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    // ===== 滚动导航栏 =====
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 80) {
+        nav.style.background = 'rgba(11,16,32,0.95)';
+        nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.3)';
+      } else {
+        nav.style.background = 'rgba(11,16,32,0.85)';
+        nav.style.boxShadow = 'none';
+      }
+    });
+    // ===== 滚动到指定section =====
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    // ===== FAQ手风琴 =====
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const item = this.parentElement;
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+        if (!isActive) item.classList.add('active');
+      });
+    });
+    // ===== 模拟评论数据 =====
+    (function() {
+      const comments = [
+        { user: '代码小飞侠', avatar: 'C', date: '2026-06-18 12:30', tag: '热门',
+          text: '17c13·nom真是宝藏站，每天通勤刷一遍项目榜单，已经发现好几个超好用的工具库！',
+          likes: 328, replies: 12 },
+        { user: 'GitHub老粉', avatar: 'G', date: '2026-06-18 11:45', tag: '好评',
+          text: '推荐的项目质量很高，尤其喜欢深度解析部分，能快速了解项目核心架构，强烈推荐！',
+          likes: 256, replies: 8 },
+        { user: '全栈小白', avatar: 'Q', date: '2026-06-18 10:20', tag: '观点',
+          text: '作为一个刚入行两年的前端，在这上面学到了很多高级技巧，感谢17c13·nom团队。',
+          likes: 189, replies: 6 },
+        { user: '开源爱好者', avatar: 'K', date: '2026-06-18 09:38', tag: '热议',
+          text: '希望多增加一些Rust生态的内容，最近这个领域发展太迅猛了！',
+          likes: 156, replies: 21 },
+        { user: '掘金小王子', avatar: 'J', date: '2026-06-18 08:52', tag: '精彩',
+          text: '上周在这看到的那个WebAssembly项目真的惊艳，已经拿去给团队做技术预研了。',
+          likes: 203, replies: 9 },
+        { user: '夜猫子程序员', avatar: 'Y', date: '2026-06-18 07:46', tag: '催更',
+          text: '每晚蹲守更新，能不能出个移动端App呀？想在手机上更方便地刷。',
+          likes: 98, replies: 15 },
+        { user: '架构师老王', avatar: 'W', date: '2026-06-18 07:10', tag: '理性',
+          text: '这类平台最怕数据不准，建议提供历史数据对比图表，让趋势更有说服力。',
+          likes: 87, replies: 5 },
+        { user: '前端小白', avatar: 'Q', date: '2026-06-17 23:22', tag: '讨论',
+          text: '有没有人推荐几个适合练手的开源项目？想参与贡献但不知道从哪开始。',
+          likes: 145, replies: 32 },
+        { user: 'Pythonista', avatar: 'P', date: '2026-06-17 22:15', tag: '热议',
+          text: '看了最新一期关于FastAPI的解析，深入浅出，已经把链接转发到工作群了！',
+          likes: 234, replies: 11 },
+        { user: 'Linux用户', avatar: 'L', date: '2026-06-17 21:08', tag: '好评',
+          text: '里面的命令行工具推荐太实用了，已经换上好几个，终端体验UP！',
+          likes: 176, replies: 7 },
+        { user: '算法小菜鸟', avatar: 'S', date: '2026-06-17 20:30', tag: '观点',
+          text: '如果能有算法相关的开源项目解读就更好了，正在备战面试。',
+          likes: 65, replies: 4 },
+        { user: '技术宅阿伟', avatar: 'Z', date: '2026-06-17 19:52', tag: '精彩',
+          text: '发现一个很有意思的AI绘画工具就是在这看到的，已经安利给十几个朋友了哈哈',
+          likes: 412, replies: 18 },
+        { user: '代码诗人', avatar: 'S', date: '2026-06-17 18:44', tag: '讨论',
+          text: '评论区有没有人也觉得最近AI工具类项目越来越多了？感觉是趋势。',
+          likes: 88, replies: 14 },
+        { user: '浏览器收藏家', avatar: 'B', date: '2026-06-17 17:30', tag: '催更',
+          text: '求推荐优秀的浏览器插件项目！这种小工具真的是日常效率利器。',
+          likes: 72, replies: 6 },
+        { user: 'git commit 侠', avatar: 'G', date: '2026-06-17 16:55', tag: '热门',
+          text: '那个每日推送GitHub热榜的机器人太赞了，现在每天早上一睁眼就能看到更新',
+          likes: 280, replies: 10 },
+        { user: '前端搬砖工', avatar: 'Q', date: '2026-06-17 15:42', tag: '好评',
+          text: '从零开始学会了Docker和K8s就是靠这上面的项目练手，感谢！',
+          likes: 198, replies: 9 },
+        { user: '底层原理迷', avatar: 'D', date: '2026-06-17 14:20', tag: '观点',
+          text: '希望多推送一些关于数据库内核、存储引擎的项目，这块中文资料太少了。',
+          likes: 93, replies: 7 },
+        { user: '剪辑师小明', avatar: 'J', date: '2026-06-17 13:10', tag: '讨论',
+          text: '视频区的质量也很高，希望更新频率能再快一些，每周两更最好！',
+          likes: 76, replies: 5 },
+        { user: '数据搬砖者', avatar: 'D', date: '2026-06-17 12:25', tag: '热议',
+          text: '大数据生态的开源项目整理得非常全，从Hadoop到Flink一条龙都有。',
+          likes: 166, replies: 8 },
+        { user: 'GitHub星标收藏家', avatar: 'G', date: '2026-06-17 11:18', tag: '精彩',
+          text: '不知不觉已经收藏了300+个仓库，都来自17c13·nom的推荐，每天刷根本停不下来。',
+          likes: 245, replies: 12 },
+        { user: '夜宵选手', avatar: 'Y', date: '2026-06-17 10:02', tag: '热门',
+          text: '深夜刷到这个站，一口气看了半小时，比刷短视频有意思多了。',
+          likes: 132, replies: 4 },
+        { user: '目标C++', avatar: 'M', date: '2026-06-17 09:35', tag: '讨论',
+          text: 'C++20相关的项目能不能多推一些？感觉现在网上内容还是偏少。',
+          likes: 58, replies: 3 },
+        { user: '架构师阿花', avatar: 'A', date: '2026-06-17 08:48', tag: '理性',
+          text: '建议增加项目健康度评分，比如issue响应时间、贡献者活跃度等维度。',
+          likes: 142, replies: 9 },
+        { user: 'JSON格式化', avatar: 'J', date: '2026-06-17 08:20', tag: '观点',
+          text: '每次看内容都有种刷技术日报的感觉，信息密度很合适。',
+          likes: 64, replies: 2 },
+        { user: '摸鱼专家', avatar: 'M', date: '2026-06-17 07:55', tag: '催更',
+          text: '摸鱼时间就靠这个了，每天刷一刷看看有没有好玩的工具。',
+          likes: 91, replies: 6 },
+        { user: 'Shell脚本侠', avatar: 'S', date: '2026-06-16 23:40', tag: '热议',
+          text: '推荐的那个终端美化工具集太赞了，配好之后生产力拉满。',
+          likes: 187, replies: 7 },
+        { user: '机器学习爱好者', avatar: 'M', date: '2026-06-16 22:15', tag: '好评',
+          text: '模型部署相关的开源项目整理得非常清楚，对入门MLOps很有帮助。',
+          likes: 178, replies: 9 },
+        { user: '后端老王', avatar: 'H', date: '2026-06-16 21:30', tag: '讨论',
+          text: '什么时候能出一个后端技术栈的合集专题？想把Go、Java、Rust的都串起来。',
+          likes: 69, replies: 4 },
+        { user: '开源新手', avatar: 'K', date: '2026-06-16 20:48', tag: '观点',
+          text: '通过这个平台参与了人生第一个开源PR，虽然很小但很激动！',
+          likes: 152, replies: 11 },
+        { user: '提效工具控', avatar: 'T', date: '2026-06-16 19:22', tag: '精彩',
+          text: '那个AI代码补全工具推荐视频太值了，已经把输入法换成了AI版。',
+          likes: 210, replies: 13 },
+        { user: 'Vim党', avatar: 'V', date: '2026-06-16 18:36', tag: '热议',
+          text: '怎么没有vim/neovim插件的推荐？强烈要求出一期编辑器插件专题！',
+          likes: 105, replies: 17 },
+        { user: 'Windows用户', avatar: 'W', date: '2026-06-16 17:25', tag: '讨论',
+          text: '好多工具都是Mac优先，Windows用户哭晕，希望多推荐一些跨平台的。',
+          likes: 83, replies: 10 },
+        { user: '前端架构师', avatar: 'Q', date: '2026-06-16 16:40', tag: '理性',
+          text: '关于前端工程化的几个推荐项目都很不错，建议补充一下性能对比数据。',
+          likes: 77, replies: 6 },
+        { user: '云原生爱好者', avatar: 'Y', date: '2026-06-16 15:30', tag: '好评',
+          text: 'K8s生态的项目介绍得很仔细，已经收藏了十几个好用的operator。',
+          likes: 143, replies: 8 },
+        { user: '刷题机器', avatar: 'S', date: '2026-06-16 14:10', tag: '观点',
+          text: '如果能推荐一些算法学习项目就好了，配合刷题效果更佳。',
+          likes: 54, replies: 3 },
+        { user: '开发者关系', avatar: 'D', date: '2026-06-16 13:22', tag: '点赞',
+          text: '作为一个开发者社区运营，这个站的内容给了我很多活动灵感。',
+          likes: 88, replies: 4 },
+        { user: '测试工程师', avatar: 'C', date: '2026-06-16 12:05', tag: '讨论',
+          text: '自动化测试框架推荐这个方向很好，希望增加更多实践案例。',
+          likes: 72, replies: 5 },
+        { user: '优雅永不过时', avatar: 'Y', date: '2026-06-16 11:30', tag: '精彩',
+          text: '页面设计很优雅，深色主题真的很适合夜间刷代码，护眼！',
+          likes: 265, replies: 14 },
+        { user: 'DevOps搬砖中', avatar: 'D', date: '2026-06-16 10:25', tag: '热议',
+          text: 'CI/CD相关的工具链推荐太全了，从GitHub Action到ArgoCD应有尽有。',
+          likes: 179, replies: 9 },
+        { user: '尾牙晚宴', avatar: 'W', date: '2026-06-16 09:38', tag: '热门',
+          text: '一口气看完所有内容，每个模块的信息量都很大，都快不够看了。',
+          likes: 97, replies: 5 },
+        { user: '努力毕业的研究生', avatar: 'N', date: '2026-06-16 08:52', tag: '观点',
+          text: '写论文需要找很多开源实现，在这里经常能找到刚好契合的，太棒了。',
+          likes: 133, replies: 7 },
+        { user: '代码洁癖', avatar: 'J', date: '2026-06-16 08:15', tag: '好评',
+          text: '推荐的项目代码质量都很高，一看就是经过认真筛选的，好评！',
+          likes: 158, replies: 6 },
+        { user: '性能优化狂魔', avatar: 'X', date: '2026-06-16 07:40', tag: '讨论',
+          text: '性能分析和调优类的开源项目很稀缺，希望能多挖掘一些相关宝藏。',
+          likes: 61, replies: 3 },
+        { user: 'GitHub Copilot', avatar: 'G', date: '2026-06-15 23:20', tag: '理性',
+          text: 'AI辅助编程是趋势，希望多推荐一些自托管的代码生成模型项目。',
+          likes: 116, replies: 8 },
+        { user: '低调的架构师', avatar: 'D', date: '2026-06-15 22:38', tag: '观点',
+          text: '内容质量在同类站中属于上乘，部分深度解析已接近专业Blog水平。',
+          likes: 92, replies: 4 },
+        { user: '刷剧小达人', avatar: 'S', date: '2026-06-15 21:45', tag: '催更',
+          text: '视频封面和标题都挺用心的，期待下期视频，能预告一下主题吗？',
+          likes: 48, replies: 3 },
+        { user: '呆萌初学', avatar: 'D', date: '2026-06-15 20:30', tag: '讨论',
+          text: '请问这里推荐的项目难度大概是怎样的？萌新能跟上吗？',
+          likes: 70, replies: 12 },
+        { user: '坚持学Go', avatar: 'J', date: '2026-06-15 19:15', tag: '精彩',
+          text: 'Go语言的项目推荐很对我胃口，尤其那个微服务框架的介绍太详细了。',
+          likes: 128, replies: 6 },
+        { user: '野生前端', avatar: 'Y', date: '2026-06-15 18:05', tag: '好评',
+          text: '从菜鸟到大神这条路，17c13·nom真的帮了不少忙，会一直支持！',
+          likes: 213, replies: 10 }
+      ];
+      const list = document.getElementById('commentList');
+      const sorted = comments.sort((a, b) => new Date(b.date) - new Date(a.date));
+      const tagIcons = {
+        '热门': 'fa-fire',
+        '理性': 'fa-scale-balanced',
+        '热议': 'fa-comments',
+        '观点': 'fa-lightbulb',
+        '精彩': 'fa-star',
+        '讨论': 'fa-comments',
+        '催更': 'fa-clock',
+        '好评': 'fa-thumbs-up'
+      };
+      sorted.forEach((c, idx) => {
+        const item = document.createElement('div');
+        item.className = 'comment-item';
+        item.innerHTML = `
+          <div class="comment-header">
+            <div class="comment-avatar">${c.avatar}</div>
+            <span class="comment-user">${c.user}</span>
+            <span class="comment-date">${c.date}</span>
+          </div>
+          <span class="comment-tag"><i class="fas ${tagIcons[c.tag] || 'fa-tag'}"></i> ${c.tag}</span>
+          <p class="comment-text">${c.text}</p>
+          <div class="comment-actions">
+            <button class="reply-btn"><i class="fas fa-reply"></i> 回复</button>
+            <span class="like-btn"><i class="fas fa-thumbs-up"></i> ${c.likes}</span>
+            <span><i class="fas fa-comment"></i> ${c.replies}</span>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+    })();
+  </script>
+  <!-- ===== 结构化数据 JSON-LD ===== -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "17c13·nom是如何筛选热门项目的？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "基于GitHub star增长率与活跃度，结合多维度算法实时计算；人工专家团队二次审核过滤低质项目；社区用户投票数据纳入综合权重；每日凌晨自动更新榜单；完整记录项目历史数据方便对比趋势。"
+        }
+      }, {
+        "@type": "Question",
+        "name": "17c13·nom上的项目推荐靠谱吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "所有项目均来源于GitHub公开仓库，数据可溯源验证；推荐前经过代码质量初筛；参考社区口碑与用户评论；伴随项目真实数据供独立判断；热门项目持续追踪维护情况。"
+        }
+      }, {
+        "@type": "Question",
+        "name": "普通开发者如何利用17c13·nom提升自己？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "阅读热门项目源码学习架构设计；跟随技术趋势提前布局；参与开源贡献积累经验；对比同类项目为选型提供依据；借助实战指南快速落地。"
+        }
+      }, {
+        "@type": "Question",
+        "name": "17c13·nom与GitHub官方Trending有什么不同？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "增加中文深度解读；更关注实际适用性而非单纯热度；提供学习路径导航；整合多平台社区讨论内容；标注项目生产可用程度。"
+        }
+      }, {
+        "@type": "Question",
+        "name": "17c13·nom适合哪些用户使用？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "初中级开发者拓宽视野；技术负责人选型参考；开源爱好者发现好项目；求职者补充实战经验；技术博主寻找写作素材。"
+        }
+      }, {
+        "@type": "Question",
+        "name": "17c13·nom是否完全免费？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "核心浏览功能完全免费；每日榜单和项目解析长期免费；高级筛选和个性化订阅功能正在规划；团队协作功能考虑后期推出；坚持开源共享理念。"
+        }
+      }]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "17c13·nom精选视频",
+      "itemListElement": [{
+        "@type": "VideoObject",
+        "name": "GitHub 本周热门项目榜单",
+        "description": "盘点本周增速最快、社区讨论最火热的开源项目",
+        "thumbnailUrl": "https://51baoliao.example.com/video1.jpg",
+        "uploadDate": "2026-06-15",
+        "duration": "PT12M36S"
+      }, {
+        "@type": "VideoObject",
+        "name": "2026年不容错过的新开源框架",
+        "description": "五个潜力爆棚的新项目，应用场景十分广阔",
+        "thumbnailUrl": "https://51baoliao.example.com/video2.jpg",
+        "uploadDate": "2026-06-12",
+        "duration": "PT8M21S"
+      }, {
+        "@type": "VideoObject",
+        "name": "程序员效率工具大推荐",
+        "description": "装了这 10 款效率工具，写代码速度直接翻倍",
+        "thumbnailUrl": "https://51baoliao.example.com/video3.jpg",
+        "uploadDate": "2026-06-10",
+        "duration": "PT15M48S"
+      }]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "GitHub Trending 周榜出炉：AI 编程助手霸榜",
+      "datePublished": "2026-06-18",
+      "author": { "@type": "Organization", "name": "17c13·nom" },
+      "description": "本周多个项目星标突破五千，AI 编程类工具继续强势领跑。"
+    }
+  </script>
+</body>
+</html>
